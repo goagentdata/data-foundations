@@ -1,0 +1,2 @@
+approved query: active customers: 2
+naive: customers with any order in the window: 5

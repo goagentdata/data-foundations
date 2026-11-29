@@ -1,40 +1,187 @@
 {
   "name": "data-foundations",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "updated": "2026-11-29",
   "site": "https://goagentdata.com",
-  "checks": [
+  "entry_point": "AGENTS.md",
+  "test_all": "bash tests/run_all.sh",
+  "items": [
+    {
+      "name": "lookup-order",
+      "path": "rules/lookup-order",
+      "kind": "rule",
+      "skill": "rules/lookup-order/SKILL.md",
+      "guide": "rules/lookup-order/README.md",
+      "answers": "Where does the agent look for a number, in what order, and what does it do when nothing fits?",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "python3 rules/lookup-order/sample/check.py",
+      "background": "https://goagentdata.com/posts/agent-lookup-order-and-handoff"
+    },
+    {
+      "name": "agent-rules",
+      "path": "rules/agent-rules",
+      "kind": "rule",
+      "skill": "rules/agent-rules/SKILL.md",
+      "guide": "rules/agent-rules/README.md",
+      "answers": "What may the agent read, which definitions does it follow, what must pass before it is done, and when does it stop?",
+      "stages": [
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "none: template file",
+      "background": "https://goagentdata.com/posts/data-agent-harness"
+    },
+    {
+      "name": "metric-file",
+      "path": "rules/metric-file",
+      "kind": "rule",
+      "skill": "rules/metric-file/SKILL.md",
+      "guide": "rules/metric-file/README.md",
+      "answers": "Does every reported number have one written meaning, an owner and a source?",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "cd rules/metric-file && python3 check_metric_files.py active_customers.yaml sample/incomplete.yaml",
+      "background": "https://goagentdata.com/posts/one-definition-per-metric"
+    },
+    {
+      "name": "decision-note",
+      "path": "rules/decision-note",
+      "kind": "rule",
+      "skill": "rules/decision-note/SKILL.md",
+      "guide": "rules/decision-note/README.md",
+      "answers": "Did you write down what you would measure before the agent gave its recommendation?",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "none: template files",
+      "background": "https://goagentdata.com/posts/your-agent-has-an-opinion"
+    },
+    {
+      "name": "eval-cases",
+      "path": "rules/eval-cases",
+      "kind": "rule",
+      "skill": "rules/eval-cases/SKILL.md",
+      "guide": "rules/eval-cases/README.md",
+      "answers": "Does the assistant's query return the same result as a query a person trusts?",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "cd rules/eval-cases && python3 compare_queries.py sample/shop.sql sample/trusted.sql sample/candidate_wrong.sql",
+      "background": "https://goagentdata.com/posts/evals-for-data-answers"
+    },
     {
       "name": "day-one-metric",
       "path": "checks/day-one-metric",
+      "kind": "check",
       "skill": "checks/day-one-metric/SKILL.md",
+      "guide": "checks/day-one-metric/README.md",
       "answers": "Of the real people who signed up, how many did the core action in their first week, and how many in the second?",
-      "stages": ["Before launch", "First paying customers", "Growing with a first data person"],
-      "verify": "python3 checks/day-one-metric/day_one_metric.py on checks/day-one-metric/sample, compare with sample/expected-output.txt"
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "cd checks/day-one-metric && python3 day_one_metric.py --users sample/users.csv --events sample/events.csv --event recipe_cooked --as-of 2026-11-16",
+      "background": "https://goagentdata.com/posts/day-one-metric"
     },
     {
       "name": "contracts",
       "path": "contracts",
+      "kind": "check",
       "skill": "contracts/SKILL.md",
+      "guide": "contracts/README.md",
       "answers": "Does every key field have a written meaning, two owners and a check that tests the meaning, not only the structure?",
-      "stages": ["Before launch", "First paying customers", "Growing with a first data person"],
-      "verify": "run contracts/stage-2-contract/drift_check.sqlite.sql on contracts/sample, compare with sample/expected-output.txt"
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "python3 tests/py_checks.py",
+      "background": "https://goagentdata.com/posts/data-contracts-test-meaning"
     },
     {
       "name": "customer-table",
       "path": "checks/customer-table",
+      "kind": "check",
       "skill": "checks/customer-table/SKILL.md",
+      "guide": "checks/customer-table/README.md",
       "answers": "Are customers matched across the CRM and billing once, with history, and do the tools agree?",
-      "stages": ["First paying customers", "Growing with a first data person"],
-      "verify": "psql -f sample/load_sample.sql -f customer_table.postgres.sql -f checks.postgres.sql, compare with sample/expected-output.txt"
+      "stages": [
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "psql -f sample/load_sample.sql -f customer_table.postgres.sql -f checks.postgres.sql",
+      "background": "https://goagentdata.com/posts/do-you-need-a-warehouse"
     },
     {
       "name": "facts-of-record",
       "path": "checks/facts-of-record",
+      "kind": "check",
       "skill": "checks/facts-of-record/SKILL.md",
+      "guide": "checks/facts-of-record/README.md",
       "answers": "Which one place does each key fact come from, and how many copies disagree with it?",
-      "stages": ["Before launch", "First paying customers", "Growing with a first data person"],
-      "verify": "psql -f sample/load_sample.sql -f disagreement.postgres.sql, compare with sample/expected-output.txt"
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "psql -f sample/load_sample.sql -f disagreement.postgres.sql",
+      "background": "https://goagentdata.com/posts/codd-one-fact-one-place"
+    },
+    {
+      "name": "frame-card",
+      "path": "checks/frame-card",
+      "kind": "check",
+      "skill": "checks/frame-card/SKILL.md",
+      "guide": "checks/frame-card/README.md",
+      "answers": "Which rows fit the table's normal case, which are known exceptions, and which need a person?",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "psql -f sample/load_sample.sql -f orders_frame.postgres.sql",
+      "background": "https://goagentdata.com/posts/minsky-frames-for-data-agents"
+    },
+    {
+      "name": "keep-history",
+      "path": "checks/keep-history",
+      "kind": "check",
+      "skill": "checks/keep-history/SKILL.md",
+      "guide": "checks/keep-history/README.md",
+      "answers": "Can you answer a question about a past date, or does the table overwrite?",
+      "stages": [
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "psql -f sample/load_sample.sql -f keep_history.postgres.sql -f sample/run_sample.sql",
+      "background": "https://goagentdata.com/posts/skip-the-layer-cake"
+    },
+    {
+      "name": "read-only-access",
+      "path": "checks/read-only-access",
+      "kind": "check",
+      "skill": "checks/read-only-access/SKILL.md",
+      "guide": "checks/read-only-access/README.md",
+      "answers": "Do dashboards and agents use their own login that cannot write and cannot run forever?",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "verify": "psql -f sample/load_sample.sql -f setup.postgres.sql -f verify.postgres.sql",
+      "background": "https://goagentdata.com/posts/no-analytics-on-primary"
     }
   ]
 }

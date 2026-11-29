@@ -1,0 +1,10 @@
+# decisions/2026-11-onboarding.yaml  -- write and commit this BEFORE asking the agent.
+decision: keep or roll back the new onboarding
+owner: <named person>
+written_on: 2026-11-04
+success_measure: paid conversion within 30 days of sign-up
+who_is_counted: new accounts, excludes is_test and is_internal
+window: sign-ups from <start> to <end>, only cohorts at least 30 days old
+comparison: <new vs old onboarding, and how accounts were assigned>
+changes_the_decision_if: <the lift at which you would keep it>
+# Your expected result stays OUT of this file, since the agent reads it. Keep it on paper.

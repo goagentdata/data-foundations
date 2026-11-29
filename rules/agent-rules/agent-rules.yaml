@@ -1,0 +1,22 @@
+# agent-rules.yaml  (stage: first paying customers)
+version: 2
+sources:
+  allowed: [analytics_replica, billing_export]    # read-only copies
+  forbidden: [production_primary]
+access:
+  mode: read_only
+  credentials: replica_reader                      # no write grants
+metrics:
+  folder: metrics/
+  rule: >
+    Compute a reported number only from a metric file.
+    Cite the file name and version in the answer.
+before_done:                                       # every item must pass
+  - test_and_internal_accounts_excluded            # is_test, is_internal
+  - period_stated                                  # dates and time zone
+  - definition_cited                               # file name and version
+stop_rule:
+  when: no_metric_file_covers_the_question
+  do: ask which definition to use, or answer "I don't know"
+changes:
+  metric_files: pull_request_with_named_reviewer

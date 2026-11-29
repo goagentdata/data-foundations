@@ -1,24 +1,36 @@
 # For coding agents
 
-This repository holds small, tested data checks for companies with no data person. Read this file first.
+This repository holds small, tested data checks and rule files for companies with no data person. Read this file first.
 
-## How to pick a check
+## How to pick
 
 Read `manifest.json`. Each entry has a name, a path, what it answers, the stages it fits and the command that proves it works. Then open that folder's `SKILL.md` and follow it.
 
 | The person asks about | Use |
 |---|---|
+| Any number about the business: counts, revenue, churn, active customers | `rules/lookup-order` first |
+| Setting up rules or guardrails for an agent that answers data questions | `rules/agent-rules` |
+| Defining or changing a metric, or two tools showing different values | `rules/metric-file` |
+| "Did it work", "should we keep it", "which option is better" | `rules/decision-note` |
+| Testing an assistant's data answers, or a change of model or instructions | `rules/eval-cases` |
 | Activation, retention, "how many came back" | `checks/day-one-metric` |
 | What a field means, or a field whose meaning changed | `contracts` |
 | Combining customers across the CRM, billing and the product | `checks/customer-table` |
 | The same fact stored in several places with different values | `checks/facts-of-record` |
+| A total that includes test accounts, refunds or other special rows | `checks/frame-card` |
+| A number as of a past date, or a table that overwrites values | `checks/keep-history` |
+| Connecting a dashboard tool or an agent to a database | `checks/read-only-access` |
 
-## Rules that hold for every check
+## Rules that hold everywhere
 
-- Read-only on anything a person depends on. Work on a replica or an export. Never write to production.
-- Run the check on its sample first and compare with `sample/expected-output.txt`. If it does not match, stop and report.
+- Read-only on anything a person depends on. Work on a replica, an export or a test database. Never write to production.
+- Run the sample first and compare with `sample/expected-output.txt`. If it does not match, stop and report.
+- SQL that creates roles, tables, views or triggers is for a person with admin rights to run. You prepare it as a pull request.
 - Any change goes through a pull request a person approves.
 - Ask a person to confirm definitions and owners. Do not guess them.
-- Report counts beside percentages, and say what was left out.
+- Report counts beside percentages, say what was left out, and name the source of every number.
+- When no written definition covers the question, hand it to the owner. Do not produce a tentative number.
 
-Nothing here needs installing. SQL runs on PostgreSQL 14 or later (some checks also ship SQLite); the calculator needs Python 3.
+## Running the samples
+
+`bash tests/run_all.sh` runs every sample. The Python ones need Python 3 only. The PostgreSQL ones need `psql` pointed at an empty test database (PostgreSQL 14 or later); they create and drop tables and two roles, so never point them at real data. Nothing here needs installing.

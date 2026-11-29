@@ -1,0 +1,4 @@
+name: revenue
+definition: Money we made.
+period:
+  window: month

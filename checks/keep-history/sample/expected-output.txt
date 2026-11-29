@@ -1,0 +1,29 @@
+the app table now: what a count on it says today
+ paying_today 
+--------------
+            1
+(1 row)
+
+history: paying customers before the changes
+ paying_before 
+---------------
+             3
+(1 row)
+
+history: paying customers now
+ paying_now 
+------------
+          1
+(1 row)
+
+history rows per customer
+ id |   plan    | current | deleted 
+----+-----------+---------+---------
+  1 | starter   | f       | f
+  1 | pro       | t       | f
+  2 | pro       | f       | f
+  2 | cancelled | t       | f
+  3 | starter   | f       | f
+  3 | starter   | t       | t
+(6 rows)
+

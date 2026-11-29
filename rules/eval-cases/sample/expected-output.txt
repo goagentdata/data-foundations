@@ -1,0 +1,5 @@
+MATCH: 1 row(s)
+DIFFERENT
+  only in trusted:   (2,)
+  only in candidate: (5,)
+exit code 1

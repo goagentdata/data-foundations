@@ -1,0 +1,28 @@
+naive revenue: sum of amount
+ naive_sum 
+-----------
+      1579
+(1 row)
+
+each row fits, is a known exception, or fits no slot
+             frame_match             | count | sum  
+-------------------------------------+-------+------
+ exception: internal or test account |     2 | 1049
+ exception: not paid yet             |     1 |   60
+ exception: refund                   |     1 |  -80
+ fits                                |     3 |  400
+ no slot fits: currency              |     1 |  150
+(5 rows)
+
+revenue by the card: rows that fit, plus refunds
+ revenue 
+---------
+     320
+(1 row)
+
+rows to ask a person about
+ id | customer_email | amount | currency | status 
+----+----------------+--------+----------+--------
+  7 | eva@mail.de    |    150 | EUR      | paid
+(1 row)
+

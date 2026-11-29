@@ -1,0 +1,23 @@
+name: active_customers
+version: 3
+definition: >
+  Paying accounts that completed at least one key action
+  in the period. Key actions are listed in key_actions.md.
+who_is_counted:
+  unit: account            # a company, not each user inside it
+  include: accounts with a paid, non-refunded invoice in the period
+  exclude:
+    - is_test = true        # set on the account, inherited by users and events
+    - is_internal = true
+  pilots: excluded          # decided on purpose, see the change log
+period:
+  window: calendar month
+  time_zone: UTC
+  partial_periods: never shown as complete
+decision: >
+  Where customer success spends time this month, and whether
+  the onboarding change is working.
+owner: head of customer success
+source_of_truth: billing invoices joined to product events on account_id
+reconcile_with: billing paid account count for the same month
+expected_gap: accounts paid but with no key action, listed by name

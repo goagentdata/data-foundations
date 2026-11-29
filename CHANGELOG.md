@@ -2,6 +2,10 @@
 
 All notable changes to this repository, in plain words. Each check has its own version.
 
+## 0.4.0, 2026-11-29
+
+The repository now covers every topic the site has written about. Five rule packs for agents in a new `rules/` folder: lookup-order (where to look and when to hand off), agent-rules (a starting harness file), metric-file (one written meaning per number, with a completeness check), decision-note (write what you will measure before the agent recommends) and eval-cases (compare an assistant's query with a trusted one). Three new checks: frame-card (rows that fit, known exceptions, rows to ask about), keep-history (a history table filled by a trigger) and read-only-access (a login for tools and agents that cannot write). Every folder has a guide, a skill for coding agents and, where there is code, a sample with the expected result. `tests/run_all.sh` runs all samples. The README is rewritten, and AGENTS.md and manifest.json list everything.
+
 ## 0.3.0, 2026-11-29
 
 Two new checks and an entry point for agents. customer-table matches customers across the CRM and billing once, keeps every fact with its source and date, and runs three checks (tools contradict, paying but unknown to the CRM, did each copy arrive). facts-of-record is a short list naming the one place each key fact comes from, with a query that counts where copies disagree. Both run on PostgreSQL and ship a made-up sample with the expected result. AGENTS.md tells a coding agent how to pick a check, and manifest.json lists every check with the command that verifies it.
