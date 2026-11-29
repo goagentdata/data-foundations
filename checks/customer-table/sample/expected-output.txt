@@ -1,0 +1,33 @@
+A. customers won in the CRM and active in billing, joined on the exact email (what a per-question join does)
+ exact_email_join 
+------------------
+                4
+(1 row)
+
+B. the same question on the matched table
+ matched_table 
+---------------
+             5
+(1 row)
+
+Check 1. tools contradict each other: won in the CRM, not active in billing
+    email    | crm_stage | billing_status 
+-------------+-----------+----------------
+ ben@loom.co | won       | cancelled
+ li@mail.com | won       | cancelled
+ rina@lab.ai | won       | past_due
+(3 rows)
+
+Check 2. paying, but unknown to the CRM
+    email    
+-------------
+ new@corp.io
+(1 row)
+
+Check 3. did each copy arrive? compare last_seen with your schedule
+ source  | last_seen  
+---------+------------
+ billing | 2026-11-01
+ crm     | 2026-11-01
+(2 rows)
+

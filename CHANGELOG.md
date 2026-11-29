@@ -2,6 +2,10 @@
 
 All notable changes to this repository, in plain words. Each check has its own version.
 
+## 0.3.0, 2026-11-29
+
+Two new checks and an entry point for agents. customer-table matches customers across the CRM and billing once, keeps every fact with its source and date, and runs three checks (tools contradict, paying but unknown to the CRM, did each copy arrive). facts-of-record is a short list naming the one place each key fact comes from, with a query that counts where copies disagree. Both run on PostgreSQL and ship a made-up sample with the expected result. AGENTS.md tells a coding agent how to pick a check, and manifest.json lists every check with the command that verifies it.
+
 ## 0.2.0, 2026-11-11
 
 Contracts: one data contract per stage. A plain meanings file for before launch, a small YAML contract with a drift check (SQLite and Postgres) that recomputes a flag from raw data for first paying customers, and the same contract in the Open Data Contract Standard v3.2.0 for a team with a first data person. It includes a skill for coding agents and a synthetic sample with the expected result.

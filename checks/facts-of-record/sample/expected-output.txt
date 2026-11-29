@@ -1,0 +1,14 @@
+Customers whose copies disagree with the record
+ id |    email    | users_plan | billing_plan |  crm_plan  
+----+-------------+------------+--------------+------------
+  2 | li@mail.com | pro        | starter      | Pro
+  3 | eva@mail.de | starter    |              | starter
+  4 | sam@corp.io | starter    | starter      | enterprise
+(3 rows)
+
+How many customers are on pro, by place
+ users_table | billing_record | crm 
+-------------+----------------+-----
+           2 |              1 |   2
+(1 row)
+

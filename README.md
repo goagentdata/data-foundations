@@ -10,12 +10,14 @@ Startups with no data person, their founders and engineers, and the coding agent
 
 ## What is in it now
 
-One check and one set of contracts:
+Three checks and one set of contracts:
 
 | Check | What it answers | Stage |
 |---|---|---|
 | [day-one-metric](checks/day-one-metric/README.md) | Of the real people who signed up, how many did your core action in their first week, and how many in the second? | Before launch, first paying customers, growing with a first data person |
 | [contracts](contracts/README.md) | Does every key field have a written meaning, two owners and a check that tests the meaning, not only the structure? One right-sized contract per stage. | Before launch, first paying customers, growing with a first data person |
+| [customer-table](checks/customer-table/README.md) | Are customers matched across the CRM and billing once, with history, and do the tools agree? | First paying customers, growing with a first data person |
+| [facts-of-record](checks/facts-of-record/README.md) | Which one place does each key fact come from, and how many copies disagree with it? | Before launch, first paying customers, growing with a first data person |
 
 Rule packs are not published yet, and there is nothing to install.
 
@@ -31,7 +33,7 @@ python3 checks/day-one-metric/day_one_metric.py --users users.csv --events event
 
 Run it on the sample first and compare the output with `checks/day-one-metric/sample/expected-output.txt`.
 
-**With a coding agent.** Point your coding agent at the check's `SKILL.md` and ask it to follow that file. The skill tells the agent to work on a replica or an export, to ask a person to confirm the core action, to propose any change as a pull request, and never to write to production. The skill guides the agent. Your database access settings are what enforce it, so give the agent read-only access.
+**With a coding agent.** Start the agent at [AGENTS.md](AGENTS.md); [manifest.json](manifest.json) lists every check in a form it can read. Point your coding agent at the check's `SKILL.md` and ask it to follow that file. The skill tells the agent to work on a replica or an export, to ask a person to confirm the core action, to propose any change as a pull request, and never to write to production. The skill guides the agent. Your database access settings are what enforce it, so give the agent read-only access.
 
 ## Safe by default
 

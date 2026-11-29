@@ -1,0 +1,40 @@
+{
+  "name": "data-foundations",
+  "version": "0.3.0",
+  "updated": "2026-11-29",
+  "site": "https://goagentdata.com",
+  "checks": [
+    {
+      "name": "day-one-metric",
+      "path": "checks/day-one-metric",
+      "skill": "checks/day-one-metric/SKILL.md",
+      "answers": "Of the real people who signed up, how many did the core action in their first week, and how many in the second?",
+      "stages": ["Before launch", "First paying customers", "Growing with a first data person"],
+      "verify": "python3 checks/day-one-metric/day_one_metric.py on checks/day-one-metric/sample, compare with sample/expected-output.txt"
+    },
+    {
+      "name": "contracts",
+      "path": "contracts",
+      "skill": "contracts/SKILL.md",
+      "answers": "Does every key field have a written meaning, two owners and a check that tests the meaning, not only the structure?",
+      "stages": ["Before launch", "First paying customers", "Growing with a first data person"],
+      "verify": "run contracts/stage-2-contract/drift_check.sqlite.sql on contracts/sample, compare with sample/expected-output.txt"
+    },
+    {
+      "name": "customer-table",
+      "path": "checks/customer-table",
+      "skill": "checks/customer-table/SKILL.md",
+      "answers": "Are customers matched across the CRM and billing once, with history, and do the tools agree?",
+      "stages": ["First paying customers", "Growing with a first data person"],
+      "verify": "psql -f sample/load_sample.sql -f customer_table.postgres.sql -f checks.postgres.sql, compare with sample/expected-output.txt"
+    },
+    {
+      "name": "facts-of-record",
+      "path": "checks/facts-of-record",
+      "skill": "checks/facts-of-record/SKILL.md",
+      "answers": "Which one place does each key fact come from, and how many copies disagree with it?",
+      "stages": ["Before launch", "First paying customers", "Growing with a first data person"],
+      "verify": "psql -f sample/load_sample.sql -f disagreement.postgres.sql, compare with sample/expected-output.txt"
+    }
+  ]
+}
