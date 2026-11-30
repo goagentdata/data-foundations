@@ -7,6 +7,8 @@ summary: Did a field keep its name and quietly change its meaning?
 ask: What a field means, or a field whose meaning changed
 runs_on: SQLite, PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Growing with a first data person
+evidence: file:contracts/* | file:*.odcs.yaml | file:*meanings.md
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-11

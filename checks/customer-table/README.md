@@ -7,6 +7,8 @@ summary: Are customers matched across the CRM and billing once, and do the tools
 ask: Combining customers across the CRM, billing and the product
 runs_on: PostgreSQL
 stage: First paying customers, Growing with a first data person
+start_at: First paying customers
+evidence: text:customer_facts | text:customer_ids | text:customer_map
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

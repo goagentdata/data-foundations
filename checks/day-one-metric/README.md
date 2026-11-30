@@ -7,6 +7,8 @@ summary: Of the real people who signed up, how many came back?
 ask: Activation, retention, "how many came back"
 runs_on: Python, SQLite, PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Before launch
+evidence: text:is_internal | text:day_one_metric | text:day-one-metric
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-07

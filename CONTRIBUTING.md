@@ -11,6 +11,7 @@ manifest.json      every pack, for tools (generated, do not edit)
 VERSION            the repository version
 CHANGELOG.md       what changed, in plain words
 ROADMAP.md         what may come next
+agents/<name>/     an agent skill that puts packs to work for a stage
 rules/<name>/      files an agent reads and follows
 checks/<name>/     things you run on your data
 templates/         the skeleton for a new pack
@@ -18,7 +19,7 @@ tools/             build_index.py, which writes the index
 tests/             run_all.sh and check_structure.py
 ```
 
-A **rule** is text an agent follows: an instruction file, a template, a definition format. A **check** runs on data and prints a result. If it does both, it is a check.
+An **agent** is a skill that works across packs: it decides which ones a company needs and in what order. A **rule** is text an agent follows: an instruction file, a template, a definition format. A **check** runs on data and prints a result. If it does both, it is a check.
 
 ## Every pack has the same shape
 
@@ -46,7 +47,9 @@ The first fenced block in a pack's `README.md` is its card. It is the single sou
 | `summary` | One sentence. A rule: the mistake it prevents. A check: the question it answers. |
 | `ask` | What a person would be asking about when an agent should pick this pack |
 | `runs_on` | For example `PostgreSQL`, `Python, SQLite`, `text files` |
-| `stage` | One or more of: Before launch, First paying customers, Growing with a first data person |
+| `stage` | Every stage it is useful at: Before launch, First paying customers, Growing with a first data person |
+| `start_at` | The one stage at which a company should first have it in place. The data agent and the by-stage table use this. |
+| `evidence` | How to tell from a project's files that it is in place. Items separated by ` | `, each `file:<pattern>` or `text:<phrase>`. The coverage report uses this, so a new pack brings its own detection. |
 | `business_model` | `all`, or the models it fits |
 | `version` | The pack's own version, `0.1.0` form |
 | `last_reviewed` | Date a person last read it end to end |

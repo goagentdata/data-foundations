@@ -1,10 +1,33 @@
 {
   "name": "data-foundations",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "site": "https://goagentdata.com",
   "entry_point": "AGENTS.md",
   "test_all": "bash tests/run_all.sh",
   "items": [
+    {
+      "name": "data-agent",
+      "kind": "agent",
+      "path": "agents/data-agent",
+      "skill": "agents/data-agent/SKILL.md",
+      "guide": "agents/data-agent/README.md",
+      "summary": "Works out your stage, shows which packs you have and which you lack, runs the safe checks, and prepares the rest for a person to approve.",
+      "use_when": "\"Set up our data\", \"are we covered\", \"what should we do about data\", or a first visit to a project",
+      "stages": [
+        "Before launch",
+        "First paying customers",
+        "Growing with a first data person"
+      ],
+      "start_at": "Before launch",
+      "evidence": [
+        "text:Data coverage report"
+      ],
+      "runs_on": "Python, text files",
+      "version": "0.1.0",
+      "last_reviewed": "2026-11-30",
+      "verify": "python3 coverage.py sample/startup-repo stage first paying customers, 2 of 8 covered, next: day-one-metric, read-only-access, customer-table",
+      "background": "https://goagentdata.com/guide"
+    },
     {
       "name": "agent-rules",
       "kind": "rule",
@@ -16,6 +39,11 @@
       "stages": [
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "Growing with a first data person",
+      "evidence": [
+        "file:agent-rules.yaml",
+        "file:agent-rules.yml"
       ],
       "runs_on": "text file",
       "version": "0.1.0",
@@ -36,6 +64,12 @@
         "First paying customers",
         "Growing with a first data person"
       ],
+      "start_at": "Growing with a first data person",
+      "evidence": [
+        "file:decisions/*.yaml",
+        "file:decisions/*.yml",
+        "file:decisions/*.md"
+      ],
       "runs_on": "text files",
       "version": "0.1.0",
       "last_reviewed": "2026-11-29",
@@ -54,6 +88,11 @@
         "Before launch",
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "Growing with a first data person",
+      "evidence": [
+        "file:evals/*.yaml",
+        "file:evals/*.yml"
       ],
       "runs_on": "text file, Python, SQLite",
       "version": "0.1.0",
@@ -74,6 +113,11 @@
         "First paying customers",
         "Growing with a first data person"
       ],
+      "start_at": "Before launch",
+      "evidence": [
+        "file:*lookup-order*.md",
+        "text:## Approved queries"
+      ],
       "runs_on": "text files",
       "version": "0.1.0",
       "last_reviewed": "2026-11-29",
@@ -92,6 +136,12 @@
         "Before launch",
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "First paying customers",
+      "evidence": [
+        "file:metrics/*.yaml",
+        "file:metrics/*.yml",
+        "file:metrics/*.md"
       ],
       "runs_on": "text file, Python",
       "version": "0.1.0",
@@ -112,6 +162,12 @@
         "First paying customers",
         "Growing with a first data person"
       ],
+      "start_at": "Growing with a first data person",
+      "evidence": [
+        "file:contracts/*",
+        "file:*.odcs.yaml",
+        "file:*meanings.md"
+      ],
       "runs_on": "SQLite, PostgreSQL",
       "version": "0.1.0",
       "last_reviewed": "2026-11-11",
@@ -129,6 +185,12 @@
       "stages": [
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "First paying customers",
+      "evidence": [
+        "text:customer_facts",
+        "text:customer_ids",
+        "text:customer_map"
       ],
       "runs_on": "PostgreSQL",
       "version": "0.1.0",
@@ -149,6 +211,12 @@
         "First paying customers",
         "Growing with a first data person"
       ],
+      "start_at": "Before launch",
+      "evidence": [
+        "text:is_internal",
+        "text:day_one_metric",
+        "text:day-one-metric"
+      ],
       "runs_on": "Python, SQLite, PostgreSQL",
       "version": "0.1.0",
       "last_reviewed": "2026-11-07",
@@ -167,6 +235,11 @@
         "Before launch",
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "First paying customers",
+      "evidence": [
+        "file:*facts-of-record*.md",
+        "text:Facts of record"
       ],
       "runs_on": "PostgreSQL",
       "version": "0.1.0",
@@ -187,6 +260,11 @@
         "First paying customers",
         "Growing with a first data person"
       ],
+      "start_at": "First paying customers",
+      "evidence": [
+        "text:frame card",
+        "text:frame_match"
+      ],
       "runs_on": "PostgreSQL",
       "version": "0.1.0",
       "last_reviewed": "2026-11-29",
@@ -204,6 +282,11 @@
       "stages": [
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "First paying customers",
+      "evidence": [
+        "text:_history",
+        "text:valid_from"
       ],
       "runs_on": "PostgreSQL",
       "version": "0.1.0",
@@ -223,6 +306,12 @@
         "Before launch",
         "First paying customers",
         "Growing with a first data person"
+      ],
+      "start_at": "Before launch",
+      "evidence": [
+        "text:default_transaction_read_only",
+        "text:statement_timeout",
+        "text:read_only"
       ],
       "runs_on": "PostgreSQL",
       "version": "0.1.0",

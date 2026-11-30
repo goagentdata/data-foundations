@@ -1,0 +1,26 @@
+Data coverage report for startup-repo
+Stage: First paying customers (found stripe, subscription, billing). A person should confirm this.
+
+Before launch
+  lookup-order       in place     definitions.md
+  day-one-metric     missing
+  read-only-access   no file found, check in the database
+
+First paying customers
+  metric-file        in place     metrics/active_customers.yaml
+  customer-table     no file found, check in the database
+  facts-of-record    missing
+  frame-card         missing
+  keep-history       no file found, check in the database
+
+Growing with a first data person  (later, not due yet)
+  agent-rules        not yet
+  decision-note      not yet
+  eval-cases         not yet
+  contracts          not yet
+
+Covered: 2 of 8 due at this stage.
+Next, in this order:
+  1. day-one-metric: Of the real people who signed up, how many came back?  (checks/day-one-metric)
+  2. read-only-access: Can your dashboard tool or agent change data, or slow the app?  (checks/read-only-access)
+  3. customer-table: Are customers matched across the CRM and billing once, and do the tools agree?  (checks/customer-table)

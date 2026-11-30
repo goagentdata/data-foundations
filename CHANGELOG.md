@@ -2,6 +2,10 @@
 
 All notable changes to this repository, in plain words. Each check has its own version.
 
+## 0.6.0, 2026-11-30
+
+A data agent on top of the packs. `agents/data-agent` is a skill that reads a project, works out the company's stage, reports which packs are in place and which are missing, runs the safe read-only checks and prepares everything else for a person to approve. It comes with `coverage.py`, a report that needs Python 3 only, and a made-up sample project. Every card now says at which stage a pack should first be in place (`start_at`) and how to tell from a project's files that it is (`evidence`), so a new pack brings its own detection. The README now opens with the coverage report and a by-stage table built from the cards.
+
 ## 0.5.0, 2026-11-30
 
 Housekeeping, so the repository can grow without getting messy. `contracts` moved from the top level to `checks/contracts` (a breaking change if you linked to the old path), so every pack now lives under `rules/` or `checks/`. Each guide starts with a card, and `tools/build_index.py` builds `manifest.json` and the tables in `README.md` and `AGENTS.md` from those cards, so nothing is listed by hand. `tests/check_structure.py` checks that every pack has the same shape. New: `CONTRIBUTING.md` with the layout, naming and the steps to add a pack, a pack template, `ROADMAP.md`, issue and pull request templates, and automatic tests on every pull request. Four guides gained a "What it does not do" section. In `manifest.json`, `answers` is now `summary` and `use_when`.

@@ -7,6 +7,8 @@ summary: You adopt the agent's recommendation without noticing the choices behin
 ask: "Did it work", "should we keep it", "which option is better"
 runs_on: text files
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Growing with a first data person
+evidence: file:decisions/*.yaml | file:decisions/*.yml | file:decisions/*.md
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

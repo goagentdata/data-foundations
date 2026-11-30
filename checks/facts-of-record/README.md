@@ -7,6 +7,8 @@ summary: Which one place does each fact come from, and how many copies disagree?
 ask: The same fact stored in several places with different values
 runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: First paying customers
+evidence: file:*facts-of-record*.md | text:Facts of record
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

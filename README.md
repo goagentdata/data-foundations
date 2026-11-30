@@ -1,10 +1,13 @@
 # data-foundations
 
-**Data rules your coding agent follows, until you hire a data person.**
+**Be covered on data from day one, without a data person.**
 
-An AI agent connected to your database will answer any question you ask. It will join two tables, pick its own meaning of "active customer" and hand you a confident number. A wrong number looks exactly like a right one.
+You are starting a company. You will ask questions about your customers and your money long before you can hire someone who knows data, and an AI agent will answer every one of them. It will join two tables, pick its own meaning of "active customer" and hand you a confident number. A wrong number looks exactly like a right one.
 
-This repository is a set of small files that close that gap: rules that tell the agent where to look and when to stop, and checks that prove a number on your own data. Each one comes with made-up sample data and the exact output you should get, so you can see it work before you trust it.
+This repository is the cover for that gap, in two layers:
+
+1. **A set of skills**: small rules and checks, one per mistake that costs a young company the most. Each comes with made-up sample data and the exact output you should get, so you can see it work before you trust it.
+2. **A data agent** that puts them to work: it reads your project, works out your stage, tells you what is covered and what is not, does the safe part itself and prepares the rest for you to approve.
 
 Free, vendor-neutral, MIT licensed. Nothing to install.
 
@@ -12,28 +15,78 @@ Free, vendor-neutral, MIT licensed. Nothing to install.
 
 **You have a coding agent** (Claude Code, Cursor or similar). Clone this repository next to your project and tell the agent:
 
-> Read AGENTS.md in data-foundations. Before answering questions about our data, follow rules/lookup-order. Run the sample for any check before using it on our data.
+> Read agents/data-agent/SKILL.md in data-foundations and follow it for this project.
 
-**You have no coding agent and no repository.** Open the guide in any folder below. Each one has a plain-words explanation and a path that needs only a document or a spreadsheet.
+It looks first, asks you one question (is this your stage?) and comes back with a one-page coverage report and the next three things to do.
 
-**You want to see it work first.** Three commands, Python 3 only:
-
-```
-python3 rules/lookup-order/sample/check.py
-cd rules/eval-cases && python3 compare_queries.py sample/shop.sql sample/trusted.sql sample/candidate_wrong.sql
-```
+**You have no coding agent.** Run the coverage report yourself. Python 3 only, and it only reads files:
 
 ```
-approved query: active customers: 2
-naive: customers with any order in the window: 5
-DIFFERENT
-  only in trusted:   (2,)
-  only in candidate: (5,)
+python3 agents/data-agent/coverage.py /path/to/your/project
 ```
 
-Same shop, same nine orders. The query a person approved says 2 active customers. The query an agent tends to write without a rule says 5, because it counts a refund, a pending order, a failed order and a test account.
+Then open the guide of the first missing pack. Each one has a plain-words explanation, and several need only a document or a spreadsheet.
+
+**You want to see it work first.** Run the report on the made-up project in this repository:
+
+```
+python3 agents/data-agent/coverage.py agents/data-agent/sample/startup-repo
+```
+
+```
+Data coverage report for startup-repo
+Stage: First paying customers (found stripe, subscription, billing). A person should confirm this.
+
+Before launch
+  lookup-order       in place     definitions.md
+  day-one-metric     missing
+  read-only-access   no file found, check in the database
+
+First paying customers
+  metric-file        in place     metrics/active_customers.yaml
+  customer-table     no file found, check in the database
+  facts-of-record    missing
+  frame-card         missing
+  keep-history       no file found, check in the database
+
+Growing with a first data person  (later, not due yet)
+  agent-rules        not yet
+  decision-note      not yet
+  eval-cases         not yet
+  contracts          not yet
+
+Covered: 2 of 8 due at this stage.
+Next, in this order:
+  1. day-one-metric: Of the real people who signed up, how many came back?  (checks/day-one-metric)
+  2. read-only-access: Can your dashboard tool or agent change data, or slow the app?  (checks/read-only-access)
+  3. customer-table: Are customers matched across the CRM and billing once, and do the tools agree?  (checks/customer-table)
+```
+
+## What you need, by stage
+
+You do not need all of it on day one. Before launch, three packs are enough.
+
+<!-- BEGIN:stages -->
+| Stage | Have these in place | Count |
+|---|---|---|
+| Before launch | [lookup-order](rules/lookup-order/README.md), [day-one-metric](checks/day-one-metric/README.md), [read-only-access](checks/read-only-access/README.md) | 3 |
+| First paying customers | [metric-file](rules/metric-file/README.md), [customer-table](checks/customer-table/README.md), [facts-of-record](checks/facts-of-record/README.md), [frame-card](checks/frame-card/README.md), [keep-history](checks/keep-history/README.md) | 5 |
+| Growing with a first data person | [agent-rules](rules/agent-rules/README.md), [decision-note](rules/decision-note/README.md), [eval-cases](rules/eval-cases/README.md), [contracts](checks/contracts/README.md) | 4 |
+<!-- END:stages -->
+
+Stages are cumulative: at first paying customers you want the first two rows.
+
+If you only do one thing: [lookup-order](rules/lookup-order/README.md). It is two text files.
 
 ## What is in it
+
+### The agent: start here
+
+<!-- BEGIN:agents -->
+| Agent | What it does | Stage |
+|---|---|---|
+| [data-agent](agents/data-agent/README.md) | Works out your stage, shows which packs you have and which you lack, runs the safe checks, and prepares the rest for a person to approve. | All |
+<!-- END:agents -->
 
 ### Rules: files your agent reads
 
@@ -63,16 +116,6 @@ Same shop, same nine orders. The query a person approved says 2 active customers
 
 Stages: before launch, first paying customers, growing with a first data person.
 
-## Where to start, by stage
-
-| Stage | Do these first | Why |
-|---|---|---|
-| Before launch | lookup-order, read-only-access, day-one-metric | One or two numbers matter. Define them, protect the database, and count real users only. |
-| First paying customers | metric-file, facts-of-record, customer-table, keep-history, frame-card | Billing and a CRM arrive. Copies drift, values get overwritten, and wrong numbers now cost money. |
-| Growing, with a first data person | contracts, eval-cases, agent-rules, decision-note | More people and agents ask more questions than one person can review. |
-
-If you only do one thing: `rules/lookup-order`. It is two text files.
-
 ## What every folder contains
 
 - `README.md`: the guide. What it is in plain words, what the sample shows, how to use it, and what it does not do.
@@ -83,6 +126,7 @@ If you only do one thing: `rules/lookup-order`. It is two text files.
 ## How it is organised
 
 ```
+agents/<name>/     an agent that puts the rest to work
 rules/<name>/      files your agent reads and follows
 checks/<name>/     things you run on your data
 templates/         the skeleton for a new pack
@@ -114,6 +158,7 @@ What "tested" means here: the code produces the stated output on the sample. The
 
 - Not a data warehouse, a BI tool or a library. These are files.
 - Not a substitute for a data person. It covers the mistakes that cost the most before you have one.
+- Not an agent that runs by itself. It is a set of instructions your own coding agent follows, with a person approving every change.
 - Not finished. See the [changelog](CHANGELOG.md) and the [roadmap](ROADMAP.md). Issues are open, and pull requests are reviewed before they are merged.
 
 ## Licenses

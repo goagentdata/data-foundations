@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build_index  # noqa: E402
 
-CARD_FIELDS = ["name", "summary", "ask", "runs_on", "stage", "business_model", "version", "last_reviewed", "license", "post", "check"]
+CARD_FIELDS = ["name", "summary", "ask", "runs_on", "stage", "start_at", "evidence", "business_model", "version", "last_reviewed", "license", "post", "check"]
 problems = []
 
 
@@ -33,6 +33,11 @@ for card in build_index.packs():
     for stage in [s.strip() for s in card.get("stage", "").split(",")]:
         if stage not in build_index.STAGES:
             problem(path, f"unknown stage '{stage}'")
+    if card.get("start_at") not in build_index.STAGES:
+        problem(path, "start_at must be one stage")
+    for item in card.get("evidence", "").split(" | "):
+        if not item.strip().startswith(("file:", "text:")):
+            problem(path, f"evidence item '{item.strip()}' must start with file: or text:")
     if not card.get("post", "").startswith("https://goagentdata.com/"):
         problem(path, "post must link to goagentdata.com")
 

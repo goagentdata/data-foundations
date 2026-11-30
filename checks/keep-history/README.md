@@ -7,6 +7,8 @@ summary: Can you answer a question about last month, or was it overwritten?
 ask: A number as of a past date, or a table that overwrites values
 runs_on: PostgreSQL
 stage: First paying customers, Growing with a first data person
+start_at: First paying customers
+evidence: text:_history | text:valid_from
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

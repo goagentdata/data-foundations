@@ -7,6 +7,8 @@ summary: Does the total include test accounts, refunds or rows nobody decided ab
 ask: A total that includes test accounts, refunds or other special rows
 runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: First paying customers
+evidence: text:frame card | text:frame_match
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

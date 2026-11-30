@@ -6,6 +6,8 @@ summary: One sentence. For a rule: the mistake it prevents. For a check: the que
 ask: What a person would be asking about when an agent should pick this pack
 runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Before launch
+evidence: file:some-folder/*.yaml | text:a phrase that shows this is in place
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-01-01

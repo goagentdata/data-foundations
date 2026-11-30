@@ -7,6 +7,8 @@ summary: The agent reads anything, checks nothing and never says "I don't know".
 ask: Setting up rules or guardrails for an agent that answers data questions
 runs_on: text file
 stage: First paying customers, Growing with a first data person
+start_at: Growing with a first data person
+evidence: file:agent-rules.yaml | file:agent-rules.yml
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

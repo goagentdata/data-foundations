@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = {"rules": "rule", "checks": "check"}
+KINDS = {"agents": "agent", "rules": "rule", "checks": "check"}
 STAGES = ["Before launch", "First paying customers", "Growing with a first data person"]
 REPO_VERSION_FILE = os.path.join(ROOT, "VERSION")
 
@@ -65,6 +65,7 @@ def manifest(all_packs):
             "skill": c["_path"] + "/SKILL.md", "guide": c["_path"] + "/README.md",
             "summary": c["summary"], "use_when": c["ask"],
             "stages": [s.strip() for s in c["stage"].split(",")],
+            "start_at": c["start_at"], "evidence": [e.strip() for e in c["evidence"].split(" | ")],
             "runs_on": c["runs_on"], "version": c["version"], "last_reviewed": c["last_reviewed"],
             "verify": c["check"], "background": c["post"],
         })
@@ -78,12 +79,24 @@ def manifest(all_packs):
 
 def table(kind, all_packs):
     rows = [c for c in all_packs if c["_kind"] == kind]
-    if kind == "rule":
+    if kind == "agent":
+        out = ["| Agent | What it does | Stage |", "|---|---|---|"]
+        out += [f"| [{c['name']}]({c['_path']}/README.md) | {c['summary']} | {stage_label(c)} |" for c in rows]
+    elif kind == "rule":
         out = ["| Rule | The mistake it prevents | Stage |", "|---|---|---|"]
         out += [f"| [{c['name']}]({c['_path']}/README.md) | {c['summary']} | {stage_label(c)} |" for c in rows]
     else:
         out = ["| Check | The question it answers | Runs on | Stage |", "|---|---|---|---|"]
         out += [f"| [{c['name']}]({c['_path']}/README.md) | {c['summary']} | {c['runs_on']} | {stage_label(c)} |" for c in rows]
+    return "\n".join(out)
+
+
+def stage_table(all_packs):
+    out = ["| Stage | Have these in place | Count |", "|---|---|---|"]
+    for stage in STAGES:
+        rows = [c for c in all_packs if c["_kind"] != "agent" and c["start_at"] == stage]
+        names = ", ".join(f"[{c['name']}]({c['_path']}/README.md)" for c in rows)
+        out.append(f"| {stage} | {names} | {len(rows)} |")
     return "\n".join(out)
 
 
@@ -106,8 +119,10 @@ def main():
     wanted = {}
     wanted["manifest.json"] = json.dumps(manifest(all_packs), indent=2) + "\n"
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    readme = fill(readme, "agents", table("agent", all_packs), "README.md")
     readme = fill(readme, "rules", table("rule", all_packs), "README.md")
     readme = fill(readme, "checks", table("check", all_packs), "README.md")
+    readme = fill(readme, "stages", stage_table(all_packs), "README.md")
     wanted["README.md"] = readme
     agents = open(os.path.join(ROOT, "AGENTS.md"), encoding="utf-8").read()
     wanted["AGENTS.md"] = fill(agents, "ask", ask_table(all_packs), "AGENTS.md")

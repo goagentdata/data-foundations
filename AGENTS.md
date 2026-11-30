@@ -1,14 +1,19 @@
 # For coding agents
 
-This repository holds small, tested data checks and rule files for companies with no data person. Read this file first.
+This repository holds a data agent and the small, tested rules and checks it uses, for companies with no data person. Read this file first.
 
-## How to pick
+## Start with the data agent
 
-Read `manifest.json`. Each entry has a name, a path, when to use it, the stages it fits and the command that proves it works. Then open that folder's `SKILL.md` and follow it.
+If the person asked you to set up, review or look after their data, or this is your first visit to their project, open `agents/data-agent/SKILL.md` and follow it. It works out the company's stage, reports what is covered, and sends you to the right packs in order.
+
+## How to pick a single pack
+
+For one specific question, read `manifest.json`. Each entry has a name, a path, when to use it, the stage it starts at and the command that proves it works. Then open that folder's `SKILL.md` and follow it.
 
 <!-- BEGIN:ask -->
 | The person asks about | Use |
 |---|---|
+| "Set up our data", "are we covered", "what should we do about data", or a first visit to a project | `agents/data-agent` |
 | Setting up rules or guardrails for an agent that answers data questions | `rules/agent-rules` |
 | "Did it work", "should we keep it", "which option is better" | `rules/decision-note` |
 | Testing an assistant's data answers, or a change of model or instructions | `rules/eval-cases` |

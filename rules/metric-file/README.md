@@ -7,6 +7,8 @@ summary: Three tools give three values for the same metric.
 ask: Defining or changing a metric, or two tools showing different values
 runs_on: text file, Python
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: First paying customers
+evidence: file:metrics/*.yaml | file:metrics/*.yml | file:metrics/*.md
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

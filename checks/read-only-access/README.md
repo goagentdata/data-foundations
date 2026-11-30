@@ -7,6 +7,8 @@ summary: Can your dashboard tool or agent change data, or slow the app?
 ask: Connecting a dashboard tool or an agent to a database
 runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Before launch
+evidence: text:default_transaction_read_only | text:statement_timeout | text:read_only
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

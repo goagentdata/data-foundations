@@ -7,6 +7,8 @@ summary: A model or instruction change quietly breaks answers that used to be ri
 ask: Testing an assistant's data answers, or a change of model or instructions
 runs_on: text file, Python, SQLite
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Growing with a first data person
+evidence: file:evals/*.yaml | file:evals/*.yml
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

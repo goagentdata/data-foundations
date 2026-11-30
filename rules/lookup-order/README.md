@@ -7,6 +7,8 @@ summary: The agent invents a definition and returns a number nobody can trace.
 ask: Any number about the business: counts, revenue, churn, active customers (use this first)
 runs_on: text files
 stage: Before launch, First paying customers, Growing with a first data person
+start_at: Before launch
+evidence: file:*lookup-order*.md | text:## Approved queries
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29

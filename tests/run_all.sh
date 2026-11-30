@@ -18,6 +18,7 @@ pg() { psql -q "$@" 2>&1 | grep -v NOTICE | sed 's#psql:[^ ]*/##'; }
 while IFS= read -r line; do
   echo "$line"; case "$line" in ok*) pass=$((pass+1));; FAIL*) fail=$((fail+1));; esac
 done < <(python3 tests/py_checks.py)
+cmp_out data-agent agents/data-agent/sample/expected-output.txt "$(cd agents/data-agent && python3 coverage.py sample/startup-repo)"
 cmp_out lookup-order rules/lookup-order/sample/expected-output.txt "$(python3 rules/lookup-order/sample/check.py)"
 d=rules/metric-file
 cmp_out metric-file $d/sample/expected-output.txt "$(cd $d && python3 check_metric_files.py active_customers.yaml sample/incomplete.yaml; echo "exit code $?")"
