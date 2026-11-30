@@ -2,11 +2,16 @@
 
 ```
 name: frame-card
+kind: check
+summary: Does the total include test accounts, refunds or rows nobody decided about?
+ask: A total that includes test accounts, refunds or other special rows
+runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/minsky-frames-for-data-agents
 check: load sample/load_sample.sql, run orders_frame.postgres.sql
        naive sum 1579, 400 that fit, a refund of -80, revenue 320, and one EUR row to ask about
 ```
@@ -27,5 +32,11 @@ In our small test, one open model answered 1,369 or 1,449 dollars from the table
 2. Copy `frame-card.md` next to your agent's instructions file and rewrite it for one table that feeds a number you report. Keep it to about ten lines.
 3. Change the `case` in `orders_frame.postgres.sql` to match your card. Keep the stop rule before the exceptions: the first match wins.
 4. Point the agent at the view, not the raw table, and have it report the "no slot fits" count with every answer.
+
+## What it does not do
+
+- It does not find your exceptions. A person who knows the table writes them down.
+- It does not convert currencies or decide what to do with a row that fits no slot. It counts those rows and sends them to a person.
+- One card covers one table. Start with the table behind a number you report.
 
 Background: https://goagentdata.com/posts/minsky-frames-for-data-agents

@@ -2,11 +2,16 @@
 
 ```
 name: agent-rules
+kind: rule
+summary: The agent reads anything, checks nothing and never says "I don't know".
+ask: Setting up rules or guardrails for an agent that answers data questions
+runs_on: text file
 stage: First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/data-agent-harness
 check: none: a template file, no code
        read it with a person before use
 ```
@@ -24,6 +29,12 @@ It is a starting point, written for a team with first paying customers. Before l
 3. Put your metric files in the folder it names (see `rules/metric-file`).
 4. At first a person runs the `before_done` list by hand on each answer. Later, each item becomes a small test.
 5. Changes to this file and to metric files go through a pull request with a named reviewer.
+
+## What it does not do
+
+- It is text. An agent can ignore a line of it, which is why the login must have no write grants.
+- It does not write your metric files or decide your definitions.
+- The `before_done` list is run by a person until someone turns each item into a test.
 
 The rule file guides the agent. Permissions enforce it.
 

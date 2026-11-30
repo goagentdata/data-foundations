@@ -2,11 +2,16 @@
 
 ```
 name: eval-cases
+kind: rule
+summary: A model or instruction change quietly breaks answers that used to be right.
+ask: Testing an assistant's data answers, or a change of model or instructions
+runs_on: text file, Python, SQLite
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/evals-for-data-answers
 check: python3 compare_queries.py sample/shop.sql sample/trusted.sql sample/candidate_right.sql, then the same with sample/candidate_wrong.sql
        MATCH: 1 row(s), then DIFFERENT with 2 against 5, exit code 1
 ```

@@ -2,6 +2,10 @@
 
 All notable changes to this repository, in plain words. Each check has its own version.
 
+## 0.5.0, 2026-11-30
+
+Housekeeping, so the repository can grow without getting messy. `contracts` moved from the top level to `checks/contracts` (a breaking change if you linked to the old path), so every pack now lives under `rules/` or `checks/`. Each guide starts with a card, and `tools/build_index.py` builds `manifest.json` and the tables in `README.md` and `AGENTS.md` from those cards, so nothing is listed by hand. `tests/check_structure.py` checks that every pack has the same shape. New: `CONTRIBUTING.md` with the layout, naming and the steps to add a pack, a pack template, `ROADMAP.md`, issue and pull request templates, and automatic tests on every pull request. Four guides gained a "What it does not do" section. In `manifest.json`, `answers` is now `summary` and `use_when`.
+
 ## 0.4.0, 2026-11-29
 
 The repository now covers every topic the site has written about. Five rule packs for agents in a new `rules/` folder: lookup-order (where to look and when to hand off), agent-rules (a starting harness file), metric-file (one written meaning per number, with a completeness check), decision-note (write what you will measure before the agent recommends) and eval-cases (compare an assistant's query with a trusted one). Three new checks: frame-card (rows that fit, known exceptions, rows to ask about), keep-history (a history table filled by a trigger) and read-only-access (a login for tools and agents that cannot write). Every folder has a guide, a skill for coding agents and, where there is code, a sample with the expected result. `tests/run_all.sh` runs all samples. The README is rewritten, and AGENTS.md and manifest.json list everything.

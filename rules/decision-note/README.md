@@ -2,11 +2,16 @@
 
 ```
 name: decision-note
+kind: rule
+summary: You adopt the agent's recommendation without noticing the choices behind it.
+ask: "Did it work", "should we keep it", "which option is better"
+runs_on: text files
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/your-agent-has-an-opinion
 check: none: two template files, no code
        read them with a person before use
 ```

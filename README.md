@@ -37,25 +37,29 @@ Same shop, same nine orders. The query a person approved says 2 active customers
 
 ### Rules: files your agent reads
 
+<!-- BEGIN:rules -->
 | Rule | The mistake it prevents | Stage |
 |---|---|---|
-| [lookup-order](rules/lookup-order/README.md) | The agent invents a definition and returns a number nobody can trace. | All |
 | [agent-rules](rules/agent-rules/README.md) | The agent reads anything, checks nothing and never says "I don't know". | From first paying customers |
-| [metric-file](rules/metric-file/README.md) | Three tools give three values for the same metric. | All |
 | [decision-note](rules/decision-note/README.md) | You adopt the agent's recommendation without noticing the choices behind it. | All |
 | [eval-cases](rules/eval-cases/README.md) | A model or instruction change quietly breaks answers that used to be right. | All |
+| [lookup-order](rules/lookup-order/README.md) | The agent invents a definition and returns a number nobody can trace. | All |
+| [metric-file](rules/metric-file/README.md) | Three tools give three values for the same metric. | All |
+<!-- END:rules -->
 
 ### Checks: things you run on your data
 
+<!-- BEGIN:checks -->
 | Check | The question it answers | Runs on | Stage |
 |---|---|---|---|
-| [day-one-metric](checks/day-one-metric/README.md) | Of the real people who signed up, how many came back? | Python, SQLite, PostgreSQL | All |
-| [contracts](contracts/README.md) | Did a field keep its name and quietly change its meaning? | SQLite, PostgreSQL | All |
+| [contracts](checks/contracts/README.md) | Did a field keep its name and quietly change its meaning? | SQLite, PostgreSQL | All |
 | [customer-table](checks/customer-table/README.md) | Are customers matched across the CRM and billing once, and do the tools agree? | PostgreSQL | From first paying customers |
+| [day-one-metric](checks/day-one-metric/README.md) | Of the real people who signed up, how many came back? | Python, SQLite, PostgreSQL | All |
 | [facts-of-record](checks/facts-of-record/README.md) | Which one place does each fact come from, and how many copies disagree? | PostgreSQL | All |
 | [frame-card](checks/frame-card/README.md) | Does the total include test accounts, refunds or rows nobody decided about? | PostgreSQL | All |
 | [keep-history](checks/keep-history/README.md) | Can you answer a question about last month, or was it overwritten? | PostgreSQL | From first paying customers |
 | [read-only-access](checks/read-only-access/README.md) | Can your dashboard tool or agent change data, or slow the app? | PostgreSQL | All |
+<!-- END:checks -->
 
 Stages: before launch, first paying customers, growing with a first data person.
 
@@ -76,6 +80,17 @@ If you only do one thing: `rules/lookup-order`. It is two text files.
 - The files themselves: SQL, a small Python tool or a template.
 - `sample/`: made-up data and `expected-output.txt`.
 
+## How it is organised
+
+```
+rules/<name>/      files your agent reads and follows
+checks/<name>/     things you run on your data
+templates/         the skeleton for a new pack
+tools/ and tests/  the index builder and the sample tests
+```
+
+Every pack has the same four parts, listed above. The tables on this page, `AGENTS.md` and `manifest.json` are generated from each pack's own guide, so there is one place to edit. To add a pack or to see the conventions, read [CONTRIBUTING.md](CONTRIBUTING.md). What may come next is in [ROADMAP.md](ROADMAP.md).
+
 ## Tested
 
 Every sample is run and compared with its expected output:
@@ -84,7 +99,7 @@ Every sample is run and compared with its expected output:
 bash tests/run_all.sh
 ```
 
-The Python and SQLite samples need Python 3 only. The PostgreSQL samples need `psql` pointed at an **empty test database** (PostgreSQL 14 or later). They create and drop tables and two roles, so never point them at real data. Last full run: 29 November 2026, PostgreSQL 16, 11 of 11 passed.
+The Python and SQLite samples need Python 3 only. The PostgreSQL samples need `psql` pointed at an **empty test database** (PostgreSQL 14 or later). They create and drop tables and two roles, so never point them at real data. The same tests run automatically on every pull request. Last full run by hand: 30 November 2026, PostgreSQL 16, all passed.
 
 What "tested" means here: the code produces the stated output on the sample. The small model tests mentioned in the guides are a few runs on made-up data. They show a mechanism, not a measured effect.
 
@@ -99,7 +114,7 @@ What "tested" means here: the code produces the stated output on the sample. The
 
 - Not a data warehouse, a BI tool or a library. These are files.
 - Not a substitute for a data person. It covers the mistakes that cost the most before you have one.
-- Not finished. See the [changelog](CHANGELOG.md). Issues are open, and pull requests are reviewed before they are merged.
+- Not finished. See the [changelog](CHANGELOG.md) and the [roadmap](ROADMAP.md). Issues are open, and pull requests are reviewed before they are merged.
 
 ## Licenses
 

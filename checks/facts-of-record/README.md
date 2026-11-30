@@ -2,11 +2,16 @@
 
 ```
 name: facts-of-record
+kind: check
+summary: Which one place does each fact come from, and how many copies disagree?
+ask: The same fact stored in several places with different values
+runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/codd-one-fact-one-place
 check: load sample/load_sample.sql, run disagreement.postgres.sql
        prints 3 customers whose copies disagree, then pro counts of 2, 1 and 2 by place
 ```
@@ -29,5 +34,11 @@ In our small test, a smaller open model answered 2 from the tables alone and 1 o
 2. Point your agent's rule file at it.
 3. Run on the sample first: `psql -f sample/load_sample.sql -f disagreement.postgres.sql` and compare with `sample/expected-output.txt`.
 4. Change the table and column names in `disagreement.postgres.sql` to yours and run it on a replica or an export, on a schedule. A person looks at the rows.
+
+## What it does not do
+
+- It does not decide which place is the record. A person does, per fact.
+- It does not fix the copies. It lists where they disagree.
+- The query matches the sample's three tables. You rewrite the joins for your own.
 
 Background: https://goagentdata.com/posts/codd-one-fact-one-place

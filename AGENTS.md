@@ -4,22 +4,24 @@ This repository holds small, tested data checks and rule files for companies wit
 
 ## How to pick
 
-Read `manifest.json`. Each entry has a name, a path, what it answers, the stages it fits and the command that proves it works. Then open that folder's `SKILL.md` and follow it.
+Read `manifest.json`. Each entry has a name, a path, when to use it, the stages it fits and the command that proves it works. Then open that folder's `SKILL.md` and follow it.
 
+<!-- BEGIN:ask -->
 | The person asks about | Use |
 |---|---|
-| Any number about the business: counts, revenue, churn, active customers | `rules/lookup-order` first |
 | Setting up rules or guardrails for an agent that answers data questions | `rules/agent-rules` |
-| Defining or changing a metric, or two tools showing different values | `rules/metric-file` |
 | "Did it work", "should we keep it", "which option is better" | `rules/decision-note` |
 | Testing an assistant's data answers, or a change of model or instructions | `rules/eval-cases` |
-| Activation, retention, "how many came back" | `checks/day-one-metric` |
-| What a field means, or a field whose meaning changed | `contracts` |
+| Any number about the business: counts, revenue, churn, active customers (use this first) | `rules/lookup-order` |
+| Defining or changing a metric, or two tools showing different values | `rules/metric-file` |
+| What a field means, or a field whose meaning changed | `checks/contracts` |
 | Combining customers across the CRM, billing and the product | `checks/customer-table` |
+| Activation, retention, "how many came back" | `checks/day-one-metric` |
 | The same fact stored in several places with different values | `checks/facts-of-record` |
 | A total that includes test accounts, refunds or other special rows | `checks/frame-card` |
 | A number as of a past date, or a table that overwrites values | `checks/keep-history` |
 | Connecting a dashboard tool or an agent to a database | `checks/read-only-access` |
+<!-- END:ask -->
 
 ## Rules that hold everywhere
 

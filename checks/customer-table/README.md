@@ -2,11 +2,16 @@
 
 ```
 name: customer-table
+kind: check
+summary: Are customers matched across the CRM and billing once, and do the tools agree?
+ask: Combining customers across the CRM, billing and the product
+runs_on: PostgreSQL
 stage: First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/do-you-need-a-warehouse
 check: load sample/load_sample.sql, run customer_table.postgres.sql, then checks.postgres.sql
        prints 4 for the exact-email join and 5 for the matched table, then 3 rows, 1 row and 2 sources
 ```

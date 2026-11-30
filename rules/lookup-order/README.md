@@ -2,11 +2,16 @@
 
 ```
 name: lookup-order
+kind: rule
+summary: The agent invents a definition and returns a number nobody can trace.
+ask: Any number about the business: counts, revenue, churn, active customers (use this first)
+runs_on: text files
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/agent-lookup-order-and-handoff
 check: python3 sample/check.py
        approved query: 2 active customers; the naive count: 5
 ```
@@ -29,5 +34,11 @@ In our test, sessions with the rule named their source and owner and wrote a han
 2. Without a repository: paste the rule into the instructions of the AI tool you use, and keep the definitions in one shared document.
 3. Give the agent a read-only login (see `checks/read-only-access`).
 4. Try it: ask one question the definitions cover and one they do not. The first should end with a source line. The second should produce a handoff and no number.
+
+## What it does not do
+
+- It does not make a number right. The source line shows the path the agent took, not that the definition is the correct one.
+- It does not write your definitions. A person does, and the owner approves each change.
+- It does not send the handoff. The agent writes it and a person sends it.
 
 Background: https://goagentdata.com/posts/agent-lookup-order-and-handoff

@@ -2,11 +2,16 @@
 
 ```
 name: metric-file
+kind: rule
+summary: Three tools give three values for the same metric.
+ask: Defining or changing a metric, or two tools showing different values
+runs_on: text file, Python
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/one-definition-per-metric
 check: python3 check_metric_files.py active_customers.yaml sample/incomplete.yaml
        one complete, one incomplete with the missing fields listed, exit code 1
 ```

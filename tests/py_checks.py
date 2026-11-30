@@ -25,7 +25,7 @@ expected = open(os.path.join(d, "sample", "expected-output.txt"), encoding="utf-
 report("day-one-metric", out.strip() != "" and out.strip() in expected)
 
 # contracts: the drift check finds 0 disagreeing before the change and 15 of 36 after it.
-c = os.path.join(root, "contracts")
+c = os.path.join(root, "checks", "contracts")
 sql = open(os.path.join(c, "stage-2-contract", "drift_check.sqlite.sql"), encoding="utf-8").read()
 want = {"customers.csv": (36, 0), "customers_after_change.csv": (36, 15)}
 for name, (checked, disagreeing) in want.items():

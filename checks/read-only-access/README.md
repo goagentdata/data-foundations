@@ -2,11 +2,16 @@
 
 ```
 name: read-only-access
+kind: check
+summary: Can your dashboard tool or agent change data, or slow the app?
+ask: Connecting a dashboard tool or an agent to a database
+runs_on: PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/no-analytics-on-primary
 check: load sample/load_sample.sql, run setup.postgres.sql, then verify.postgres.sql
        the read works, both writes fail with "permission denied", the later table is readable
 ```

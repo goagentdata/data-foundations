@@ -2,11 +2,16 @@
 
 ```
 name: contracts
+kind: check
+summary: Did a field keep its name and quietly change its meaning?
+ask: What a field means, or a field whose meaning changed
+runs_on: SQLite, PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-11
 license: MIT
+post: https://goagentdata.com/posts/data-contracts-test-meaning
 check: run stage-2-contract/drift_check.sqlite.sql on sample/customers.csv, then on sample/customers_after_change.csv
        prints 36 checked, 0 disagreeing, then 36 checked, 15 disagreeing (41.67)
 ```

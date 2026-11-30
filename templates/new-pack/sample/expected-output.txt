@@ -1,0 +1,1 @@
+Paste the exact output of the check command on the sample here. tests/run_all.sh compares against this file.

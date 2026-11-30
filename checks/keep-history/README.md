@@ -2,11 +2,16 @@
 
 ```
 name: keep-history
+kind: check
+summary: Can you answer a question about last month, or was it overwritten?
+ask: A number as of a past date, or a table that overwrites values
+runs_on: PostgreSQL
 stage: First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
+post: https://goagentdata.com/posts/skip-the-layer-cake
 check: load sample/load_sample.sql, run keep_history.postgres.sql, then sample/run_sample.sql
        paying today 1, paying before the changes 3, six history rows
 ```

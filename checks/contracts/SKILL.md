@@ -1,5 +1,5 @@
 ---
-name: data-contracts
+name: contracts
 description: Use before changing any code or query that computes, filters, renames or redefines a field that has a data contract, and before answering a question with such a field. Makes the agent read the written meaning first, treat a change in meaning as a breaking change that owners approve, and run the drift check read-only.
 ---
 

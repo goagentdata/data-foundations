@@ -2,11 +2,16 @@
 
 ```
 name: day-one-metric
+kind: check
+summary: Of the real people who signed up, how many came back?
+ask: Activation, retention, "how many came back"
+runs_on: Python, SQLite, PostgreSQL
 stage: Before launch, First paying customers, Growing with a first data person
 business_model: all
 version: 0.1.0
 last_reviewed: 2026-11-07
 license: MIT
+post: https://goagentdata.com/posts/day-one-metric
 check: python3 day_one_metric.py --users sample/users.csv --events sample/events.csv --event recipe_cooked --as-of 2026-11-16
        prints cohort 2026-10-26 with 48 users, period 1 16 of 48 (33.3%), period 2 15 of 48 (31.3%)
 ```

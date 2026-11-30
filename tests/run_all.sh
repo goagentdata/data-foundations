@@ -5,6 +5,7 @@
 set -u
 cd "$(dirname "$0")/.."
 pass=0; fail=0
+if python3 tests/check_structure.py; then pass=1; else fail=1; fi
 ok()  { echo "ok    $1"; pass=$((pass+1)); }
 bad() { echo "FAIL  $1"; fail=$((fail+1)); }
 cmp_out() { # name, expected file, actual output
