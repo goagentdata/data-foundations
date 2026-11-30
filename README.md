@@ -143,7 +143,7 @@ Every sample is run and compared with its expected output:
 bash tests/run_all.sh
 ```
 
-The Python and SQLite samples need Python 3 only. The PostgreSQL samples need `psql` pointed at an **empty test database** (PostgreSQL 14 or later). They create and drop tables and two roles, so never point them at real data. The same tests run automatically on every pull request. Last full run by hand: 30 November 2026, PostgreSQL 16, all passed.
+The Python and SQLite samples need Python 3 only. The PostgreSQL samples need `psql` pointed at an **empty test database** (PostgreSQL 14 or later). They create and drop tables, and one creates and removes two sample roles, so never point them at real data. The same tests run automatically on every pull request. Last full run by hand: 30 November 2026, PostgreSQL 16, all passed.
 
 What "tested" means here: the code produces the stated output on the sample. The small model tests mentioned in the guides are a few runs on made-up data. They show a mechanism, not a measured effect.
 

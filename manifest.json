@@ -316,7 +316,7 @@
       "runs_on": "PostgreSQL",
       "version": "0.1.0",
       "last_reviewed": "2026-11-29",
-      "verify": "load sample/load_sample.sql, run setup.postgres.sql, then verify.postgres.sql the read works, both writes fail with \"permission denied\", the later table is readable",
+      "verify": "load sample/load_sample.sql, run setup.postgres.sql, verify.postgres.sql, then sample/later_table.sql the read works, both writes fail with \"permission denied\", the later table is readable",
       "background": "https://goagentdata.com/posts/no-analytics-on-primary"
     }
   ]

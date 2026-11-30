@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run every check on its sample and compare with the expected output.
 # Needs: python3, and psql connected to an EMPTY TEST database (set PGDATABASE, PGUSER and so on).
-# The PostgreSQL samples create and drop tables and two roles (app_owner, bi_reader). Never point this at real data.
+# The PostgreSQL samples create and drop tables, and one creates and removes two roles
+# (df_sample_reader, df_sample_owner). Never point this at real data.
 set -u
 cd "$(dirname "$0")/.."
 pass=0; fail=0
@@ -32,7 +33,7 @@ if psql -q -c 'select 1' >/dev/null 2>&1; then
   d=checks/facts-of-record
   cmp_out facts-of-record $d/sample/expected-output.txt "$(pg -f $d/sample/load_sample.sql -f $d/disagreement.postgres.sql)"
   d=checks/read-only-access
-  cmp_out read-only-access $d/sample/expected-output.txt "$(pg -f $d/sample/load_sample.sql -f $d/setup.postgres.sql -f $d/verify.postgres.sql)"
+  cmp_out read-only-access $d/sample/expected-output.txt "$(pg -f $d/sample/load_sample.sql -f $d/setup.postgres.sql -f $d/verify.postgres.sql -f $d/sample/later_table.sql)"
   d=checks/keep-history
   cmp_out keep-history $d/sample/expected-output.txt "$(pg -f $d/sample/load_sample.sql -f $d/keep_history.postgres.sql -f $d/sample/run_sample.sql)"
   d=checks/frame-card

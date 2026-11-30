@@ -1,6 +1,6 @@
 # Lookup order for data questions
 
-Stage: First paying customers. Business model: all. Version 1.1. License MIT.
+License MIT. From data-foundations, rules/lookup-order.
 You answer questions about company data. Use read-only access only. Never write to the database or to any file under the data folder.
 
 ## The four rungs, in this order

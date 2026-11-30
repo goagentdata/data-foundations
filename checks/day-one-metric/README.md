@@ -114,6 +114,8 @@ Options: `--period week|month` (default week), `--by-source`, and `--include-ins
 
 ## Sample result
 
+`sample/expected-output.txt` holds four runs, one after another, each starting with the command that produced it.
+
 The sample in `sample/` is synthetic. 60 users signed up in the week of Monday 26 October 2026, 12 flagged as insiders, 48 real. As of 16 November 2026:
 
 | Group | Users | Period 1 (days 0 to 6) | Period 2 (days 7 to 13) |

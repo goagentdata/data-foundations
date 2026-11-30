@@ -5,20 +5,20 @@
 (1 row)
 
 2. write with the seat belt on: must fail
-verify.postgres.sql:7: ERROR:  permission denied for table customers
+verify.postgres.sql:10: ERROR:  permission denied for table customers
 3. write with the seat belt switched off by the session: must still fail (the grants are the lock)
-verify.postgres.sql:11: ERROR:  permission denied for table customers
-4. a table created later by the app is readable
- invoices 
-----------
-        0
-(1 row)
-
-5. settings on the role
+verify.postgres.sql:14: ERROR:  permission denied for table customers
+4. settings on the role
                  setting                 
 -----------------------------------------
  default_transaction_read_only=on
  idle_in_transaction_session_timeout=60s
  statement_timeout=30s
 (3 rows)
+
+5. a table created later by the app is readable
+ invoices 
+----------
+        0
+(1 row)
 

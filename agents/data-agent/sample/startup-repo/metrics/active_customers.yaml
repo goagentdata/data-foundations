@@ -1,4 +1,4 @@
 name: active_customers
 version: 1
-definition: Customers with a paid order in the last 90 days.
+definition: Customers with a paid order in the last 90 days, excluding test accounts.
 owner: Dana Rosen

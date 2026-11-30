@@ -32,7 +32,7 @@ In our test, sessions with the rule named their source and owner and wrote a han
 
 ## How to use it
 
-1. With a repository and a coding agent: copy `lookup-order.md` to where your agent reads its instructions, and `definitions.md` beside your code. Replace the example definitions with your own. Start with the two or three numbers people ask about most.
+1. With a repository and a coding agent: copy `lookup-order.md` to where your agent reads its instructions, and `definitions.md` beside your code. `definitions.md` here is a made-up example for a made-up shop: replace all of it with your own, including the owner. Start with the two or three numbers people ask about most.
 2. Without a repository: paste the rule into the instructions of the AI tool you use, and keep the definitions in one shared document.
 3. Give the agent a read-only login (see `checks/read-only-access`).
 4. Try it: ask one question the definitions cover and one they do not. The first should end with a source line. The second should produce a handoff and no number.

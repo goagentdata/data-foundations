@@ -14,7 +14,7 @@ version: 0.1.0
 last_reviewed: 2026-11-29
 license: MIT
 post: https://goagentdata.com/posts/no-analytics-on-primary
-check: load sample/load_sample.sql, run setup.postgres.sql, then verify.postgres.sql
+check: load sample/load_sample.sql, run setup.postgres.sql, verify.postgres.sql, then sample/later_table.sql
        the read works, both writes fail with "permission denied", the later table is readable
 ```
 
@@ -28,10 +28,11 @@ The new login reads the customers table. An update fails with "permission denied
 
 ## How to use it
 
-1. Run on the sample first, in an empty test database: `psql -f sample/load_sample.sql -f setup.postgres.sql -f verify.postgres.sql`, and compare with `sample/expected-output.txt`.
-2. In `setup.postgres.sql`, change the schema and `app_owner` (the role that runs your migrations). If a table holds passwords, tokens or personal data, grant table by table.
-3. A person with admin rights runs it on your database. Give the new login to the dashboard tool and the agent.
-4. Run `who_reads.postgres.sql` now and then to see which tools are connected and for how long.
+1. Run on the sample first, in an empty test database: `psql -f sample/load_sample.sql -f setup.postgres.sql -f verify.postgres.sql -f sample/later_table.sql`, and compare with `sample/expected-output.txt`. The sample uses its own role names (`df_sample_reader`, `df_sample_owner`) and removes them at the end, because roles are shared by the whole server.
+2. Check three things at the top of `setup.postgres.sql`: the name of the new login, the role that owns your tables (the file shows the query that finds it) and the schema. If a table holds passwords, tokens or personal data, use the table-by-table grants shown in the file.
+3. A person with admin rights runs it on your database, for example `psql -v reader=metabase_reader -v owner=<table owner> -f setup.postgres.sql`, then sets a password with `\password metabase_reader`. Give the new login to the dashboard tool and the agent.
+4. Run `verify.postgres.sql` with a real table name. It is safe on a real database: it reads, and its two writes must fail.
+5. Run `who_reads.postgres.sql` now and then to see which tools are connected and for how long.
 
 ## What it does not do
 
